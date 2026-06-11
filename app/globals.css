@@ -1,26 +1,105 @@
 @import "tailwindcss";
 
+/* ── City Paws brand tokens ─────────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --peach: #f9c5a7; /* warm peach page background */
+  --peach-light: #fbd9c3; /* lighter peach for soft bands */
+  --peach-deep: #f5b28c; /* deeper peach (footer) */
+  --cream: #fbeedf; /* content cards */
+  --cream-warm: #fdf6ec; /* near-white warm surface */
+  --coral: #f07237; /* brand accent */
+  --coral-deep: #e05a1d; /* hover / pressed */
+  --coral-soft: #f8a878; /* tints */
+  --brown: #5c4033; /* primary text */
+  --brown-soft: #7d5b48; /* secondary text */
+  --brown-faint: #a98a75; /* hushed text */
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-peach: var(--peach);
+  --color-peach-light: var(--peach-light);
+  --color-peach-deep: var(--peach-deep);
+  --color-cream: var(--cream);
+  --color-cream-warm: var(--cream-warm);
+  --color-coral: var(--coral);
+  --color-coral-deep: var(--coral-deep);
+  --color-coral-soft: var(--coral-soft);
+  --color-brown: var(--brown);
+  --color-brown-soft: var(--brown-soft);
+  --color-brown-faint: var(--brown-faint);
+
+  --font-display: var(--font-comfortaa);
+  --font-body: var(--font-nunito);
+
+  /* soft brown-tinted shadows — never grey/clinical */
+  --shadow-pet: 0 10px 30px -8px rgb(92 64 51 / 0.16);
+  --shadow-pet-lg: 0 24px 50px -12px rgb(92 64 51 / 0.22);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  /* keep anchored sections clear of the sticky nav */
+  scroll-padding-top: 5.5rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--peach);
+  color: var(--brown);
+  font-family: var(--font-nunito), "Segoe UI", system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--coral);
+  color: var(--cream-warm);
+}
+
+/* friendly, visible focus for keyboard users */
+:focus-visible {
+  outline: 3px solid var(--coral);
+  outline-offset: 3px;
+  border-radius: 0.5rem;
+}
+
+/* gentle idle float for decorative pets */
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--tilt, 0deg));
+  }
+  50% {
+    transform: translateY(-8px) rotate(var(--tilt, 0deg));
+  }
+}
+
+.animate-float-soft {
+  animation: float-soft 5s ease-in-out infinite;
+}
+
+/* tiny happy wiggle on hover (cards, buttons) */
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-1.5deg);
+  }
+  75% {
+    transform: rotate(1.5deg);
+  }
+}
+
+.hover-wiggle:hover {
+  animation: wiggle 0.45s ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float-soft,
+  .hover-wiggle:hover {
+    animation: none;
+  }
 }
